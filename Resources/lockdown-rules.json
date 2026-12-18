@@ -1,0 +1,13 @@
+[
+  {
+    "trigger": {
+      "url-filter": "^https?://",
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  }
+]
