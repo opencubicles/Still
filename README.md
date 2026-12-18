@@ -9,7 +9,9 @@
 A tiny, privacy-first web browser for macOS, built with AI.<br>
 One Objective-C file. The system's own WebKit engine. **0 dependencies. 0 telemetry. 0 accounts.**
 
-`288 KB` · universal (Apple Silicon + Intel) · macOS 12+
+`288 KB` · universal (Apple Silicon + Intel) · macOS 12+ · public domain
+
+### [⬇ Download Still for macOS](https://github.com/opencubicles/Still/releases/latest/download/Still.dmg)
 
 </div>
 
@@ -31,6 +33,44 @@ lightweight window to the internet that keeps little of what you do.
 | Third-party dependencies | 0 |
 | History, cookies, sessions | In memory only, separate for each window, gone when you close it |
 | App size | ~288 KB |
+
+## Install
+
+1. **[Download Still.dmg](https://github.com/opencubicles/Still/releases/latest/download/Still.dmg)** (78 KB)
+2. Open it and drag **Still** onto **Applications**
+3. Open Still from Applications
+
+**The first time you open it**, macOS says it can't verify the developer. Still is
+free and has no paid Apple developer certificate, so macOS can't check it.
+
+- Go to **System Settings → Privacy & Security**, scroll down, click **Open Anyway** and confirm. You only do this once.
+- Or run this in Terminal: `xattr -dr com.apple.quarantine /Applications/Still.app`
+
+Don't want to trust a download? Build it yourself from source in about 10 seconds (see below).
+
+## Benchmarks
+
+Measured on an Apple M2 Pro with 16 GB of RAM, macOS 15.5, over 5 cold launches to a blank window.
+
+| Metric | Still |
+|---|---|
+| App size on disk | **288 KB** |
+| Download (DMG) | **78 KB** |
+| Cold launch to window | **~0.35 s** (332–436 ms) |
+| Idle memory (app + 3 WebKit helpers) | **~155 MB** (128–159 MB) |
+| Idle CPU | **0.0%** |
+| Network connections at idle (15 s) | **0** |
+| Background processes when quit | **0** |
+
+How app size compares with other browsers installed on the same Mac:
+
+| Browser | App size |
+|---|---|
+| **Still** | **288 KB** |
+| Firefox | 530 MB |
+| Google Chrome | 1.5 GB |
+
+<sub>Still is ~1,800× smaller than Firefox and ~5,400× smaller than Chrome. It's this small because it uses the WebKit engine that comes with macOS instead of bundling its own; Safari does the same. Memory was measured with `ps` RSS, and the launch time includes the polling overhead of the measuring script. To check these numbers on your own machine, see [TESTING.md](TESTING.md).</sub>
 
 ## Built with AI
 
@@ -136,6 +176,14 @@ Resources/           generated privacy + lockdown rule lists
 Info.plist           app metadata
 Still.entitlements   App Sandbox entitlements
 ```
+
+## License
+
+**None needed. Use it any way you want.**
+
+Still is released into the public domain under the [Unlicense](UNLICENSE). You can copy
+it, fork it, sell it, rebrand it or ship it inside your own product. No attribution
+is required and you don't need to ask.
 
 ## References
 
